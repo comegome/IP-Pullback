@@ -7,7 +7,7 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-    ca-certificates curl tzdata xvfb x11vnc openbox fonts-liberation \
+    ca-certificates curl tzdata xvfb x11vnc openbox fonts-liberation fonts-noto-cjk \
  && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /ms-playwright \

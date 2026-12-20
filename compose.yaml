@@ -21,6 +21,7 @@ x-pullback-common: &pullback-common
   security_opt:
     - no-new-privileges:true
   mem_limit: 1536m
+  cpus: 1.0
   pids_limit: 512
   shm_size: 512m
   logging:
@@ -67,3 +68,7 @@ services:
     command: ["/usr/local/bin/login-vnc.sh"]
     ports:
       - "127.0.0.1:5900:5900"
+
+networks:
+  pullback-net:
+    driver: bridge
