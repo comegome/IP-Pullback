@@ -1,0 +1,45 @@
+# Minimal Mihomo client config for IP-Pullback.
+# Copy to mihomo/config.yaml and replace the subscription URL.
+# Do NOT enable TUN/redir on the host: this container only provides the
+# internal mixed listener at 0.0.0.0:7904 for the pullback container.
+
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+
+external-controller: 0.0.0.0:9090
+secret: "change-me"
+
+profile:
+  store-selected: true
+
+proxy-providers:
+  main:
+    type: http
+    url: "https://example.com/your-subscription.yaml"
+    path: ./providers/main.yaml
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: IP-PULLBACK
+    type: select
+    use:
+      - main
+    proxies:
+      - DIRECT
+
+listeners:
+  - name: ip-pullback
+    type: mixed
+    listen: 0.0.0.0
+    port: 7904
+    udp: true
+    proxy: IP-PULLBACK
+
+rules:
+  - MATCH,DIRECT

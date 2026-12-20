@@ -1,0 +1,9 @@
+node_modules/
+config/config.json
+mihomo/config.yaml
+mihomo/providers/
+data/
+chrome-profile/
+logs/
+*.log
+.DS_Store

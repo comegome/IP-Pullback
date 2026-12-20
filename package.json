@@ -1,0 +1,19 @@
+{
+  "name": "ip-pullback",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Google IP geolocation pullback helper via isolated Chrome and a dedicated single-node proxy",
+  "scripts": {
+    "login": "node pullback.mjs --login",
+    "once": "node pullback.mjs --once",
+    "once:headed": "node pullback.mjs --once --headed",
+    "daemon": "node pullback.mjs --daemon"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright-core": "1.52.0"
+  }
+}

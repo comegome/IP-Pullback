@@ -1,0 +1,17 @@
+# Application image; requires browser-sandbox:latest to be built first.
+FROM browser-sandbox:latest
+
+USER root
+WORKDIR /opt/google-ip-pullback-kit
+
+COPY package.json package-lock.json* ./
+RUN npm install --omit=dev && npm cache clean --force
+
+COPY pullback.mjs ./
+COPY scripts/login-vnc.sh /usr/local/bin/login-vnc.sh
+RUN chmod +x /usr/local/bin/login-vnc.sh \
+ && mkdir -p chrome-profile logs \
+ && chown -R pullback:pullback /opt/google-ip-pullback-kit
+
+USER pullback
+CMD ["node", "pullback.mjs", "--daemon"]
