@@ -284,20 +284,25 @@ async function readGoogleFooterLocation(page) {
 }
 
 async function tryClickUpdateLocation(page, tz) {
-  const selectors = [
-    'text="Update location"',
-    'text="Use precise location"',
-    'text="更新位置"',
-    'text="使用精确位置"',
-  ];
-  for (const sel of selectors) {
-    const el = page.locator(sel).first();
-    if (await el.isVisible().catch(() => false)) {
-      logLine(`点击 Google 页脚定位更新按钮: ${sel}`, tz);
-      await el.click({ timeout: 3000 }).catch(() => {});
-      await sleep(randInt(2500, 4500));
-      return true;
+  const locBtn = page
+    .getByText(
+      /Use precise location|Update location|使用精确(?:位置|地址)|使用確切(?:位置|地址)|更新位置/i
+    )
+    .first();
+
+  if (await locBtn.isVisible().catch(() => false)) {
+    const label = (await locBtn.innerText().catch(() => "")).trim();
+    logLine(`点击 Google 页脚定位更新按钮: "${label || "location-update"}"`, tz);
+    await locBtn.scrollIntoViewIfNeeded().catch(() => {});
+    try {
+      await locBtn.click({ timeout: 4000 });
+    } catch {
+      await locBtn.click({ force: true, timeout: 4000 }).catch(() => {});
     }
+    await sleep(randInt(3000, 5000));
+    const afterFooter = await readGoogleFooterLocation(page);
+    logLine(`点击定位更新后页脚位置: ${afterFooter}`, tz);
+    return true;
   }
   return false;
 }
