@@ -24,6 +24,13 @@
 ├── scripts/
 │   ├── login-vnc.sh            # 镜像内首次登录入口
 │   └── verify-egress.sh        # 验证 7904 双栈出口
+├── android/                    # Android 纯 IPv6 本地拉回模块（ADB 推送）
+│   ├── README.md
+│   ├── android-pullback.env.example
+│   ├── pullback_android.sh
+│   ├── start-android.sh
+│   ├── stop-android.sh
+│   └── logs-android.sh
 ├── data/                       # 运行时生成，已忽略
 │   ├── chrome-profile/
 │   └── logs/
@@ -251,3 +258,19 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 **出口 IPv4 对，但 Google 地区不对**
 
 检查 `api64.ipify.org` 是否走了 IPv6、`target` 时区/坐标/词池是否与节点地区一致。
+
+## Android 纯 IPv6 拉回模块
+
+上游 kit 新增了 Android 本地拉回模块，已同步到 `android/`，适用于无 SIM 卡的闲置 Android 手机 + Clash Meta 纯 IPv6 节点 + `io.appium.settings` 模拟定位的场景。它通过 ADB 推送后在手机 `/data/local/tmp/` 独立常驻，不依赖电脑持续在线。
+
+```bash
+cd android
+cp android-pullback.env.example android-pullback.env
+# 编辑 android-pullback.env，填写 EXPECTED_IPV6 和 ADB 路径
+chmod +x *.sh
+./start-android.sh   # 推送并启动手机端守护进程
+./logs-android.sh    # 查看状态与实时日志
+./stop-android.sh    # 停止手机端守护进程
+```
+
+真实配置 `android/android-pullback.env` 已在 `.gitignore` 中忽略，不要提交真实 IPv6。详细前置条件和脚本说明见 `android/README.md`。

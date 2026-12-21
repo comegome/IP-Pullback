@@ -7,3 +7,4 @@ chrome-profile/
 logs/
 *.log
 .DS_Store
+android/android-pullback.env
