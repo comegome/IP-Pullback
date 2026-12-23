@@ -4,7 +4,7 @@
 
 ## 目录内容
 
-- `android-pullback.env.example`：配置模板（复制为 `android-pullback.env`，注意加入 `.gitignore` 不要提交真实 IP）
+- `android-pullback.env.example`：配置模板（复制为 `android-pullback.env`，注意加入 `.gitignore` 不要提交真实 IP）；`SCREEN_OFF_AFTER_ROUND=1` 可让每轮完成后自动熄屏（默认开启）
 - `pullback_android.sh`：推送到手机 `/data/local/tmp/` 运行的独立守护脚本
 - `start-android.sh`：推送脚本与配置到手机并后台启动（带防重复启动检查）
 - `stop-android.sh`：停止手机端后台守护进程

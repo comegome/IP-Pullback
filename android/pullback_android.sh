@@ -17,6 +17,7 @@ ACTIVE_START_HOUR="${ACTIVE_START_HOUR:-8}"
 ACTIVE_END_HOUR="${ACTIVE_END_HOUR:-23}"
 MIN_INTERVAL_MIN="${MIN_INTERVAL_MIN:-45}"
 MAX_INTERVAL_MIN="${MAX_INTERVAL_MIN:-90}"
+SCREEN_OFF_AFTER_ROUND="${SCREEN_OFF_AFTER_ROUND:-1}"
 
 LOG_FILE="/data/local/tmp/pullback_android.log"
 PID_FILE="/data/local/tmp/pullback_android.pid"
@@ -24,6 +25,13 @@ PID_FILE="/data/local/tmp/pullback_android.pid"
 log() {
     ts="$(date '+%Y-%m-%d %H:%M:%S')"
     echo "[$ts] $1" >> "$LOG_FILE"
+}
+
+sleep_screen() {
+    if [ "$SCREEN_OFF_AFTER_ROUND" = "1" ]; then
+        input keyevent KEYCODE_SLEEP >/dev/null 2>&1
+        log "Screen turned off (KEYCODE_SLEEP)."
+    fi
 }
 
 rand_range() {
@@ -104,6 +112,8 @@ run_once() {
     sleep 2
 
     input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+    wm dismiss-keyguard >/dev/null 2>&1
+    sleep 1
 
     map_q="$(pick_map_query)"
     log "Opening Google Maps directions (Your Location -> $map_q)"
@@ -123,6 +133,7 @@ run_once() {
     sleep 3
 
     log "=== Round completed successfully ==="
+    sleep_screen
     return 0
 }
 
