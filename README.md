@@ -230,6 +230,7 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 - `mihomo` 不启用 TUN/redir，不接管宿主机网络
 - `mihomo` 的 API 只发布到 `127.0.0.1:9090`
 - `login` 的 VNC 只发布到 `127.0.0.1:5900`，用完即停
+- Chromium 启动带 `--force-webrtc-ip-handling-policy=disable_non_proxied_udp`，WebRTC 不走非代理 UDP，避免泄漏真实出口 IP
 - 不挂载 `/var/run/docker.sock`，不使用 `privileged`，不使用 `network_mode: host`
 - 不把 `config.json`、`mihomo/config.yaml`、`chrome-profile/`、`logs/` 提交到仓库
 

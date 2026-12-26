@@ -129,6 +129,8 @@ async function launchIsolatedChrome(config, { headed = false, coords }) {
 
   const args = [
     "--disable-blink-features=AutomationControlled",
+    // 禁止 WebRTC 走非代理 UDP，避免真实出口 IP 泄漏
+    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
     "--no-first-run",
     "--no-default-browser-check",
   ];
