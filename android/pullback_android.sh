@@ -30,6 +30,7 @@ log() {
 
 sleep_screen() {
     if [ "$SCREEN_OFF_AFTER_ROUND" = "1" ]; then
+        sleep 5
         input keyevent KEYCODE_SLEEP >/dev/null 2>&1
         log "Screen turned off (KEYCODE_SLEEP)."
     fi
@@ -44,34 +45,74 @@ rand_range() {
 }
 
 pick_map_query() {
-    idx=$((RANDOM % 10))
+    idx=$((RANDOM % 30))
     case "$idx" in
-        0) echo "Marina+Bay+Sands+Singapore" ;;
-        1) echo "Gardens+by+the+Bay+Singapore" ;;
-        2) echo "Orchard+Road+Singapore" ;;
-        3) echo "Raffles+Place+MRT+Singapore" ;;
-        4) echo "Clarke+Quay+Singapore" ;;
-        5) echo "Bugis+Junction+Singapore" ;;
-        6) echo "VivoCity+Singapore" ;;
-        7) echo "Maxwell+Food+Centre+Singapore" ;;
-        8) echo "Changi+Airport+Singapore" ;;
-        *) echo "Merlion+Park+Singapore" ;;
+        0)  echo "Marina+Bay+Sands+Singapore" ;;
+        1)  echo "Gardens+by+the+Bay+Singapore" ;;
+        2)  echo "Orchard+Road+Singapore" ;;
+        3)  echo "Raffles+Place+MRT+Singapore" ;;
+        4)  echo "Clarke+Quay+Singapore" ;;
+        5)  echo "Bugis+Junction+Singapore" ;;
+        6)  echo "VivoCity+Singapore" ;;
+        7)  echo "Maxwell+Food+Centre+Singapore" ;;
+        8)  echo "Changi+Airport+Terminal+3+Singapore" ;;
+        9)  echo "Merlion+Park+Singapore" ;;
+        10) echo "ION+Orchard+Singapore" ;;
+        11) echo "Jewel+Changi+Airport+Singapore" ;;
+        12) echo "Lau+Pa+Sat+Singapore" ;;
+        13) echo "Suntec+City+Singapore" ;;
+        14) echo "Plaza+Singapura+Singapore" ;;
+        15) echo "Tiong+Bahru+Market+Singapore" ;;
+        16) echo "Old+Airport+Road+Food+Centre+Singapore" ;;
+        17) echo "Newton+Food+Centre+Singapore" ;;
+        18) echo "Chinatown+MRT+Singapore" ;;
+        19) echo "Little+India+MRT+Singapore" ;;
+        20) echo "Boat+Quay+Singapore" ;;
+        21) echo "Singapore+Botanic+Gardens" ;;
+        22) echo "National+Gallery+Singapore" ;;
+        23) echo "ArtScience+Museum+Singapore" ;;
+        24) echo "Sentosa+Beach+Station+Singapore" ;;
+        25) echo "East+Coast+Park+Singapore" ;;
+        26) echo "Holland+Village+Singapore" ;;
+        27) echo "Great+World+MRT+Singapore" ;;
+        28) echo "City+Hall+MRT+Singapore" ;;
+        *)  echo "MacRitchie+Reservoir+Park+Singapore" ;;
     esac
 }
 
 pick_search_query() {
-    idx=$((RANDOM % 10))
+    idx=$((RANDOM % 30))
     case "$idx" in
-        0) echo "coffee+shop+near+me" ;;
-        1) echo "DBS+bank+near+me" ;;
-        2) echo "FairPrice+near+me" ;;
-        3) echo "MRT+station+near+me" ;;
-        4) echo "hawker+centre+near+me" ;;
-        5) echo "7-Eleven+near+me" ;;
-        6) echo "restaurant+near+me" ;;
-        7) echo "pharmacy+near+me" ;;
-        8) echo "food+court+near+me" ;;
-        *) echo "ATM+near+me" ;;
+        0)  echo "coffee+shop+near+me" ;;
+        1)  echo "DBS+bank+near+me" ;;
+        2)  echo "FairPrice+near+me" ;;
+        3)  echo "MRT+station+near+me" ;;
+        4)  echo "hawker+centre+near+me" ;;
+        5)  echo "7-Eleven+near+me" ;;
+        6)  echo "restaurant+near+me" ;;
+        7)  echo "pharmacy+near+me" ;;
+        8)  echo "food+court+near+me" ;;
+        9)  echo "ATM+near+me" ;;
+        10) echo "OCBC+ATM+near+me" ;;
+        11) echo "UOB+branch+near+me" ;;
+        12) echo "Guardian+pharmacy+near+me" ;;
+        13) echo "Watsons+near+me" ;;
+        14) echo "Ya+Kun+Kaya+Toast+near+me" ;;
+        15) echo "Toast+Box+near+me" ;;
+        16) echo "Kopitiam+near+me" ;;
+        17) echo "Cold+Storage+near+me" ;;
+        18) echo "Sheng+Siong+near+me" ;;
+        19) echo "Cheers+near+me" ;;
+        20) echo "chicken+rice+near+me" ;;
+        21) echo "laksa+near+me" ;;
+        22) echo "bak+kut+teh+near+me" ;;
+        23) echo "bubble+tea+near+me" ;;
+        24) echo "bakery+near+me" ;;
+        25) echo "clinic+near+me" ;;
+        26) echo "polyclinic+near+me" ;;
+        27) echo "library+near+me" ;;
+        28) echo "bus+stop+near+me" ;;
+        *)  echo "shopping+mall+near+me" ;;
     esac
 }
 
