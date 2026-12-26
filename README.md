@@ -274,4 +274,4 @@ chmod +x *.sh
 ./stop-android.sh    # 停止手机端守护进程
 ```
 
-真实配置 `android/android-pullback.env` 已在 `.gitignore` 中忽略，不要提交真实 IPv6。详细前置条件和脚本说明见 `android/README.md`。
+真实配置 `android/android-pullback.env` 已在 `.gitignore` 中忽略，不要提交真实 IPv6。手机端必须走真·纯 IPv6 出口（服务端 `ipv6_only` + Clash DNS 用 IPv6 DoH），首次在手机 Chrome 打开 `https://www.google.com/ncr` 种下不跳 `.hk` 的 Cookie，锁屏设为无/滑动以允许自动熄屏唤醒；每轮用 `api64.ipify.org` 校验出口并探测 Google/YouTube 无 Cookie 归属地。详细前置条件和脚本说明见 `android/README.md`。
