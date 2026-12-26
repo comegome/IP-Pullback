@@ -29,6 +29,8 @@
 - 每轮在 Google Maps、Chrome 搜索 #1、Chrome 搜索 #2 前均会自动触发 `KEYCODE_WAKEUP`，避免手机默认 15 秒息屏中途熄灭；
 - Chrome 搜索完成后采用连续 `Page Down`（`93`）+ `KEYCODE_MOVE_END` 稳定滚至页脚；
 - 每轮结束后按 `SCREEN_OFF_AFTER_ROUND=1` 自动执行幂等 `KEYCODE_SLEEP` 熄屏。
+- 建议执行一次 `adb shell settings put system screen_off_timeout 120000`（系统默认息屏调到 2 分钟），与脚本跑完主动熄屏搭配更稳。
+- 跑 1～2 周后顺手在手机 Chrome 里一键关闭积累的旧标签页，避免常驻上百个标签占用内存。
 
 ## 快速使用
 

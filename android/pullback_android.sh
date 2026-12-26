@@ -176,6 +176,7 @@ run_once() {
 
     input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
     search_q2="$(pick_search_query)"
+    [ "$search_q2" = "$search_q1" ] && search_q2="$(pick_search_query)"
     log "Opening Chrome local search #2 (sends fresh GPS): $search_q2"
     am start -a android.intent.action.VIEW -d "https://www.google.com/search?q=${search_q2}" com.android.chrome >/dev/null 2>&1
     sleep 9
